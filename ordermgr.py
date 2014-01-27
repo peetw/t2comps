@@ -182,8 +182,12 @@ class OrderManager(object):
 		# Populate table data
 		del self._orders[-1]
 		table = []
+		hashes = []
 		for order in self._orders:
-			table.append([order.type_name, order.quantity['remaining'], order.price, order.station, time.ctime(order.issued)])
+			key = hash((order.type_name, order.quantity['entered'], order.price, order.station))
+			if not key in hashes:
+				hashes.append(key)
+				table.append([order.type_name, order.quantity['remaining'], order.price, order.station, time.ctime(order.issued)])
 		
 		# Output table data in pretty format
 		print "Active market orders (%s):\n" % time.ctime()
