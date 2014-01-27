@@ -1,20 +1,21 @@
+import ctypes
 import win32api
 import win32con
 import win32clipboard
 import time
 
-# TODO
-#	- Convert to ctypes so that BlockInput may be used
-
 
 # Mouse functions
 def mouse_mv(x, y):
+	ctypes.windll.user32.BlockInput(True)
 	win32api.SetCursorPos((x-2, y-2))
 	time.sleep(1)
 	win32api.SetCursorPos((x, y))
 	time.sleep(0.25)
+	ctypes.windll.user32.BlockInput(False)
 
 def mouse_left_click(x = None, y = None):
+	ctypes.windll.user32.BlockInput(True)
 	if x and y:
 		mouse_mv(x, y)
 	else:
@@ -22,8 +23,10 @@ def mouse_left_click(x = None, y = None):
 	win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, x, y, 0, 0)
 	win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, x, y, 0, 0)
 	time.sleep(0.25)
+	ctypes.windll.user32.BlockInput(False)
 	
 def mouse_right_click(x = None, y = None):
+	ctypes.windll.user32.BlockInput(True)
 	if x and y:
 		mouse_mv(x, y)
 	else:
@@ -31,10 +34,12 @@ def mouse_right_click(x = None, y = None):
 	win32api.mouse_event(win32con.MOUSEEVENTF_RIGHTDOWN, x, y, 0, 0)
 	win32api.mouse_event(win32con.MOUSEEVENTF_RIGHTUP, x, y, 0, 0)
 	time.sleep(0.25)
+	ctypes.windll.user32.BlockInput(False)
 
 
 # Keyboard functions
 def kb_type(text):
+	ctypes.windll.user32.BlockInput(True)
 	for char in str(text):
 		if char.isupper():
 			win32api.keybd_event(win32con.VK_SHIFT, 0, 0, 0)
@@ -45,39 +50,51 @@ def kb_type(text):
 			win32api.keybd_event(win32api.VkKeyScanEx(char, 0), 0, 0, 0)
 			win32api.keybd_event(win32api.VkKeyScanEx(char, 0), 0, win32con.KEYEVENTF_KEYUP, 0)
 	time.sleep(0.25)
+	ctypes.windll.user32.BlockInput(False)
 
 def kb_up():
+	ctypes.windll.user32.BlockInput(True)
 	win32api.keybd_event(win32con.VK_UP, 0, 0, 0)
 	win32api.keybd_event(win32con.VK_UP, 0, win32con.KEYEVENTF_KEYUP, 0)
 	time.sleep(0.25)
+	ctypes.windll.user32.BlockInput(False)
 
 def kb_down():
+	ctypes.windll.user32.BlockInput(True)
 	win32api.keybd_event(win32con.VK_DOWN, 0, 0, 0)
 	win32api.keybd_event(win32con.VK_DOWN, 0, win32con.KEYEVENTF_KEYUP, 0)
 	time.sleep(0.25)
+	ctypes.windll.user32.BlockInput(False)
 
 def kb_copy():
+	ctypes.windll.user32.BlockInput(True)
 	win32api.keybd_event(win32con.VK_CONTROL, 0, 0, 0)
 	win32api.keybd_event(win32api.VkKeyScanEx('c', 0), 0, 0, 0)
 	time.sleep(0.25)
 	win32api.keybd_event(win32api.VkKeyScanEx('c', 0), 0, win32con.KEYEVENTF_KEYUP, 0)
 	win32api.keybd_event(win32con.VK_CONTROL, 0, win32con.KEYEVENTF_KEYUP, 0)
 	time.sleep(0.25)
+	ctypes.windll.user32.BlockInput(False)
 	
 def kb_paste():
+	ctypes.windll.user32.BlockInput(True)
 	win32api.keybd_event(win32con.VK_CONTROL, 0, 0, 0)
 	win32api.keybd_event(win32api.VkKeyScanEx('v', 0), 0, 0, 0)
 	time.sleep(0.25)
 	win32api.keybd_event(win32api.VkKeyScanEx('v', 0), 0, win32con.KEYEVENTF_KEYUP, 0)
 	win32api.keybd_event(win32con.VK_CONTROL, 0, win32con.KEYEVENTF_KEYUP, 0)
 	time.sleep(0.25)
+	ctypes.windll.user32.BlockInput(False)
 	
 def kb_enter():
+	ctypes.windll.user32.BlockInput(True)
 	win32api.keybd_event(win32con.VK_RETURN, 0, 0, 0)
 	win32api.keybd_event(win32con.VK_RETURN, 0, win32con.KEYEVENTF_KEYUP, 0)
 	time.sleep(0.5)
+	ctypes.windll.user32.BlockInput(False)
 
 def kb_delete_all():
+	ctypes.windll.user32.BlockInput(True)
 	win32api.keybd_event(win32con.VK_CONTROL, 0, 0, 0)
 	win32api.keybd_event(win32api.VkKeyScanEx('a', 0), 0, 0, 0)
 	time.sleep(0.25)
@@ -86,6 +103,7 @@ def kb_delete_all():
 	win32api.keybd_event(win32con.VK_DELETE, 0, 0, 0)
 	win32api.keybd_event(win32con.VK_DELETE, 0, win32con.KEYEVENTF_KEYUP, 0)
 	time.sleep(0.25)
+	ctypes.windll.user32.BlockInput(False)
 
 
 # Clipboard functions
