@@ -105,6 +105,13 @@ def kb_delete_all():
 	time.sleep(0.25)
 	ctypes.windll.user32.BlockInput(False)
 
+def kb_wait_left_alt():
+	while True:
+		if win32api.GetAsyncKeyState(win32con.VK_MENU):
+			break
+		else:
+			time.sleep(0.1)
+
 
 # Clipboard functions
 def clipboard_set(text):

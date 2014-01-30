@@ -1,3 +1,4 @@
+*.dat
 *.ini
 .project
 .pydevproject
