@@ -64,7 +64,7 @@ class Order(object):
 	def needsUpdating(self):
 		# Check in-game market (9.75 sec)
  		macro.mouse_right_click(self.x, self.y)
- 		macro.mouse_left_click(self.x + self._coords.getint('offset', 'x'), self.y + self._coords.getint('offset', 'y'))
+ 		macro.mouse_left_click(self.x + 20, self.y + 10)
  		macro.mouse_left_click(self._coords.getint('view_market', 'x'), self._coords.getint('view_market', 'y'))
  		time.sleep(5)
 		
@@ -148,7 +148,7 @@ class OrderManager(object):
 		# Copy order row to clipboard and parse (5.25 sec)
 		macro.mouse_left_click(self._coords.getint('eve', 'x'), self._coords.getint('eve', 'y'))
 		macro.mouse_left_click(self._coords.getint('my_orders', 'x'), self._coords.getint('my_orders', 'y'))
-		macro.mouse_left_click(self._coords.getint('my_orders', 'x'), self._coords.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*self._coords.getint('offset', 'y'))
+		macro.mouse_left_click(self._coords.getint('my_orders', 'x'), self._coords.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*10)
 		if self.numOrders():
 			macro.kb_up()
 			macro.kb_down()
@@ -160,7 +160,7 @@ class OrderManager(object):
 		# Add order to list of active orders
 		if order:
 			order.x = self._coords.getint('my_orders', 'x')
-			order.y = self._coords.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*self._coords.getint('offset', 'y')
+			order.y = self._coords.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*10
 			self._orders.append(order)
 			# Check if same order as previous one (i.e. end of active orders)
 			if self.numOrders() > 1 and self._orders[self.numOrders()-2].hash == order.hash:
