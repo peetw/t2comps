@@ -25,7 +25,7 @@ while time_is_ok():
 	if not order:
 		print "Market trader is quitting: No active orders found"
 		break
-	elif order.isPastLastOrder(): 
+	elif order.isPastLastOrder():
 		ordermgr.printOrders()
 		ordermgr.sleepUntilNextCheck()
 	elif order.isModifiable() and order.needsUpdating():

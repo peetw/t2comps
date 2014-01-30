@@ -1,3 +1,4 @@
+import ConfigParser
 from reverence import blue
 import re
 import time
@@ -5,22 +6,9 @@ import random
 import tabulate
 import macro
 
-# Coords for EVE
-coords = {}
-# coords['eve'] = (300, 550)
-# coords['my_orders'] = (750, 280)
-# coords['view_market'] = (999, 999)
-# coords['price'] = (600, 150)
-# coords['offset'] = (20, 10)
-coords['eve'] = (1200, 700)
-coords['my_orders'] = (830, 70)
-coords['view_market'] = (1620, 930)
-coords['price'] = (1335, 885)
-coords['offset'] = (20, 10)
-
 
 class Order(object):
-	def __init__(self, type_name, quantity, price, station, region, expiry, configmgr, cachemgr):
+	def __init__(self, type_name, quantity, price, station, region, expiry, coords, configmgr, cachemgr):
 		# Data obtained from the EVE client
 		self.type_name = type_name
 		self.quantity = quantity
@@ -28,6 +16,9 @@ class Order(object):
 		self.station = station
 		self.region = region
 		self.expiry = expiry
+		
+		# EVE UI coordinates
+		self._coords = coords
 
 		# Reverence cache managers
 		self._configmgr = configmgr
@@ -73,8 +64,8 @@ class Order(object):
 	def needsUpdating(self):
 		# Check in-game market (9.75 sec)
  		macro.mouse_right_click(self.x, self.y)
- 		macro.mouse_left_click(self.x + coords['offset'][0], self.y + coords['offset'][1])
- 		macro.mouse_left_click(coords['view_market'][0], coords['view_market'][1])
+ 		macro.mouse_left_click(self.x + self._coords.getint('offset', 'x'), self.y + self._coords.getint('offset', 'y'))
+ 		macro.mouse_left_click(self._coords.getint('view_market', 'x'), self._coords.getint('view_market', 'y'))
  		time.sleep(5)
 		
 		# Get typeIDs and create key for cache access
@@ -99,8 +90,8 @@ class Order(object):
 
 	def update(self):
 		# Update price in-game (5.5 sec)
-		macro.mouse_left_click(coords['eve'][0], coords['eve'][1])
-		macro.mouse_left_click(coords['price'][0], coords['price'][1])
+		macro.mouse_left_click(self._coords.getint('eve', 'x'), self._coords.getint('eve', 'y'))
+		macro.mouse_left_click(self._coords.getint('price', 'x'), self._coords.getint('price', 'y'))
 		macro.kb_delete_all()
 		macro.clipboard_set(self.new_price)
 		macro.kb_paste()
@@ -114,7 +105,10 @@ class Order(object):
 
 
 class OrderManager(object):
-	def __init__(self, eve_root):
+	def __init__(self, eve_root, config_file = "config.ini"):
+		# Read in configuration file
+		self._coords = ConfigParser.RawConfigParser().read(config_file)
+		
 		# Initialize Reverence cache managers
 		self._eve = blue.EVE(eve_root)
 		self._configmgr = self._eve.getconfigmgr()
@@ -147,14 +141,14 @@ class OrderManager(object):
 				station = row_split[3]
 				region = row_split[4]
 				expiry = self._parseExpiry(row_split[5])
-				return Order(type_name, quantity, price, station, region, expiry, self._configmgr, self._cachemgr)
+				return Order(type_name, quantity, price, station, region, expiry, self._coords, self._configmgr, self._cachemgr)
 		return None
 
 	def getNextOrder(self):
 		# Copy order row to clipboard and parse (5.25 sec)
-		macro.mouse_left_click(coords['eve'][0], coords['eve'][1])
-		macro.mouse_left_click(coords['my_orders'][0], coords['my_orders'][1])
-		macro.mouse_left_click(coords['my_orders'][0], coords['my_orders'][1] + (self.numOrders()*2 + 4) * coords['offset'][1])
+		macro.mouse_left_click(self._coords.getint('eve', 'x'), self._coords.getint('eve', 'y'))
+		macro.mouse_left_click(self._coords.getint('my_orders', 'x'), self._coords.getint('my_orders', 'y'))
+		macro.mouse_left_click(self._coords.getint('my_orders', 'x'), self._coords.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*self._coords.getint('offset', 'y'))
 		if self.numOrders():
 			macro.kb_up()
 			macro.kb_down()
@@ -165,8 +159,8 @@ class OrderManager(object):
 		
 		# Add order to list of active orders
 		if order:
-			order.x = coords['my_orders'][0]
-			order.y = coords['my_orders'][1] + (self.numOrders()*2 + 4) * coords['offset'][1]
+			order.x = self._coords.getint('my_orders', 'x')
+			order.y = self._coords.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*self._coords.getint('offset', 'y')
 			self._orders.append(order)
 			# Check if same order as previous one (i.e. end of active orders)
 			if self.numOrders() > 1 and self._orders[self.numOrders()-2].hash == order.hash:

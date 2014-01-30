@@ -1,3 +1,4 @@
+*.ini
 .project
 .pydevproject
 *.pyc
