@@ -69,9 +69,9 @@ class Order(object):
  		time.sleep(5)
 		
 		# Get typeIDs and create key for cache access
-		type_id = self._configmgr.invtypes.IndexedBy("typeName").Get(self.type_name).typeID
-		station_id = self._configmgr.stations.IndexedBy("stationName").Get(self.station).stationID
-		region_id = long(self._configmgr.regions.IndexedBy("regionName").Get(self.region).regionID)
+		type_id = self._configmgr.invtypes.IndexedBy('typeName').Get(self.type_name).typeID
+		station_id = self._configmgr.stations.IndexedBy('stationName').Get(self.station).stationID
+		region_id = long(self._configmgr.regions.IndexedBy('regionName').Get(self.region).regionID)
 		key = ('marketProxy', 'GetOrders', region_id, type_id)
 		
 		# Parse cachefile and get min sell price in same station as order
@@ -105,7 +105,7 @@ class Order(object):
 
 
 class OrderManager(object):
-	def __init__(self, eve_root, config_file = "config.ini"):
+	def __init__(self, eve_root, config_file = 'config.ini'):
 		# Read in configuration file
 		self._coords = ConfigParser.RawConfigParser().read(config_file)
 		
@@ -119,16 +119,16 @@ class OrderManager(object):
 
 	def _parseQuantity(self, str):
 		q = {}
-		q['entered'] = int(re.search('/([0-9]+)', str).group(1))
-		q['remaining'] = int(re.search('([0-9]+)/', str).group(1))
+		q['entered'] = int(re.search(r"/([0-9]+)", str).group(1))
+		q['remaining'] = int(re.search(r"([0-9]+)/", str).group(1))
 		return q
 
 	def _parseExpiry(self, str):
 		t = {}
-		t['days'] = int(re.search('([0-9]+)d', str).group(1))
-		t['hours'] = int(re.search('([0-9]+)h', str).group(1))
-		t['mins'] = int(re.search('([0-9]+)m', str).group(1))
-		t['secs'] = int(re.search('([0-9]+)s', str).group(1))
+		t['days'] = int(re.search(r"([0-9]+)d", str).group(1))
+		t['hours'] = int(re.search(r"([0-9]+)h", str).group(1))
+		t['mins'] = int(re.search(r"([0-9]+)m", str).group(1))
+		t['secs'] = int(re.search(r"([0-9]+)s", str).group(1))
 		return t
 
 	def _parseRow(self, row = None):
@@ -185,7 +185,7 @@ class OrderManager(object):
 		
 		# Output table data in pretty format
 		print "Active market orders (%s):\n" % time.ctime()
-		print tabulate.tabulate(table, headers=["Item", "Quantity", "Price", "Station", "Issued"]), "\n\n"
+		print tabulate.tabulate(table, headers=['Item', 'Quantity', 'Price', 'Station', 'Issued']), "\n\n"
 
 	def sleepUntilNextCheck(self):
 		# Get list of next check times

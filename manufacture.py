@@ -6,7 +6,7 @@ import tabulate
 # Macro function to install jobs
 def install(item, num_runs):
 	# Initialize count if required
-	if not hasattr(install, "count"):
+	if not hasattr(install, 'count'):
 		install.count = 0
 	else:
 		install.count += 1
@@ -51,16 +51,16 @@ def install(item, num_runs):
 
 # Read in EVE UI co-ordinates from config file
 config = ConfigParser.ConfigParser()
-config.readfp(open("config.ini"))
+config.readfp(open('config.ini'))
 
 # Read in items to be produced from file
 items = {}
-with open("build.dat", "r") as f:
+with open('build.dat', 'r') as f:
 	for line in f:
 		line = line.rstrip().split('\t')
 		item = line[0]
 		num_runs = int(line[1].replace(',', ''))
-		if num_runs and item == "Ion Thruster":
+		if num_runs and item == 'Ion Thruster':
 			print "Warning: Ion Thruster jobs cannot be installed automatically"
 		elif num_runs:
 			items[item] = num_runs
@@ -69,22 +69,22 @@ with open("build.dat", "r") as f:
 table = []
 for item, num_runs in sorted(items.iteritems()):
 	table.append([item, num_runs])
-print tabulate.tabulate(table, headers=["Item", "Quantity"]), "\n\n"
+print tabulate.tabulate(table, headers=['Item', 'Quantity']), "\n\n"
 
 # Ask for array number
 while True:
 	try:
-		array_num = int(raw_input('Enter the array number: '))
+		array_num = int(raw_input("Enter the array number: "))
 		break
 	except ValueError:
 		print "Error: Number was not an integer"
 
 # Make sure corp hangar is open
-raw_input('Press enter to continue (make sure corp hangar is open) ')
+raw_input("Press enter to continue (make sure corp hangar is open) ")
 
 # Loop through the items and install jobs
 for item, num_runs in sorted(items.iteritems()):
 	install(item, num_runs)
 
 # Wait for user before quitting	
-raw_input('Press enter to quit ')
+raw_input("Press enter to quit ")
