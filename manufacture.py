@@ -69,7 +69,7 @@ with open('build.dat', 'r') as f:
 table = []
 for item, num_runs in sorted(items.iteritems()):
 	table.append([item, num_runs])
-print tabulate.tabulate(table, headers=['Item', 'Quantity']), "\n\n"
+print "\n", tabulate.tabulate(table, headers=['Item', 'Quantity']), "\n\n"
 
 # Ask for array number
 while True:
@@ -83,8 +83,10 @@ while True:
 raw_input("Press enter to continue (make sure corp hangar is open) ")
 
 # Loop through the items and install jobs
+print
 for item, num_runs in sorted(items.iteritems()):
+	print "Installing %s..." % item
 	install(item, num_runs)
 
 # Wait for user before quitting	
-raw_input("Press enter to quit ")
+raw_input("\nPress enter to quit ")
