@@ -20,14 +20,14 @@ def install(item, num_runs):
 	macro.clipboard_set(item)
 	macro.kb_paste()
 	macro.mouse_right_click(config.getint('bpo', 'x'), config.getint('bpo', 'y'))
-	macro.mouse_left_click(config.getint('bpo', 'x') + 30, config.getint('bpo', 'y') + 90)
+	macro.mouse_left_click(config.getint('bpo', 'x') + 30, config.getint('bpo', 'y') + 170)
 	
 	# Select array slot to use
 	macro.mouse_left_click(config.getint('installation', 'x'), config.getint('installation', 'y'))
 	if not install.count:
 		macro.mouse_left_click(config.getint('range', 'x'), config.getint('range', 'y'))
 		macro.mouse_left_click(config.getint('range', 'x'), config.getint('range', 'y') + 60)	# Solar system
-	macro.mouse_left_click(config.getint('range', 'x'), config.getint('range', 'y') + 40 + array_num*20)	# Array
+	macro.mouse_left_click(config.getint('range', 'x'), config.getint('range', 'y') + 40 + (array_num-1)*20)	# Array
 	macro.mouse_left_click(config.getint('range', 'x'), config.getint('range', 'y') + 330)	# Slot
 	macro.kb_enter()
 	
@@ -41,7 +41,7 @@ def install(item, num_runs):
 	# Wait for left alt button to be pressed before accepting quote
 	macro.kb_wait_left_alt()
 	macro.kb_enter()
-
+	
 	# Wait for client to update	
 	if not install.count:
 		time.sleep(5)
