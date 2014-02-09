@@ -5,7 +5,7 @@ import shutil
 
 # Main EVE directory and various constants
 EVE_ROOT = os.path.join('C:', os.sep, 'Peet', 'Games', 'EVE')
-OUT_FILE = os.path.join('D:', os.sep, 'Games', 'EVE_Tools', 'T2_Comp_Data', 'prices.html')
+OUT_FILE = os.path.join('D:', os.sep, 'Games', 'EVE_Tools', 'Spreadsheets', 'T2_Comp_Data', 'prices.html')
 THE_FORGE_ID = 10000002L
 JITA_STATION_ID = 60003760
 
