@@ -1,9 +1,12 @@
+# Std library
 import ConfigParser
-from reverence import blue
-import re
-import time
 import random
+import re
 import tabulate
+import time
+# Third party
+from reverence import blue
+# Local
 import macro
 
 

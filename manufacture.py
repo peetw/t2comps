@@ -1,7 +1,9 @@
-import time
-import macro
+# Std library
 import ConfigParser
 import tabulate
+import time
+# Local
+import macro
 
 
 class Manufacture(object):

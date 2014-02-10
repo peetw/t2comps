@@ -1,5 +1,8 @@
+# Std library
 import time
+# Local
 import ordermgr
+
 
 # Do not run program near DT (between 09:45 and 11:30 UTC) 
 def time_is_ok():

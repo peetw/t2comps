@@ -1,8 +1,10 @@
+# Std library
 import ctypes
+import time
+# Third party
 import win32api
 import win32con
 import win32clipboard
-import time
 
 
 # Mouse functions

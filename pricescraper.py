@@ -1,7 +1,10 @@
+# Std library
 import os
-from reverence import blue
-import datetime
 import shutil
+import datetime
+# Third party
+from reverence import blue
+
 
 # Main EVE directory and various constants
 EVE_ROOT = os.path.join('C:', os.sep, 'Peet', 'Games', 'EVE')
