@@ -1,5 +1,6 @@
 *.dat
 *.ini
+*.log
 .project
 .pydevproject
 *.pyc

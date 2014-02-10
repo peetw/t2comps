@@ -1,5 +1,6 @@
 # Std library
 import ConfigParser
+import logging
 import random
 import re
 import tabulate
@@ -60,8 +61,10 @@ class Order(object):
 	def isModifiable(self):
 		# Assumes 90 day orders
 		if self.expiry['days'] < 89 or self.expiry['hours'] < 23 or self.expiry['mins'] < 55:
+			logging.debug("Order for %s can be modified", self.type_name)
 			return True
 		else:
+			logging.debug("Order for %s cannot be modified", self.type_name)
 			return False
 
 	def needsUpdating(self):
@@ -88,7 +91,14 @@ class Order(object):
 				min_price = min(price)
 				if min_price < self.price:
 					self.new_price = min_price - random.randrange(1,5)/100.0
+					logging.debug("Order for %s needs to be updated", self.type_name)
 					return True
+				else:
+					logging.debug("Order for %s is already cheapest on market", self.type_name)
+			else:
+				logging.warning("No matching orders found in cache file")
+		else:
+			logging.warning("Could not find cache file for %s", self.type_name)
 		return False
 
 	def update(self):
@@ -102,6 +112,7 @@ class Order(object):
 		macro.kb_enter()
 		
 		# Update order info
+		logging.debug("Order for %s updated (old price = %f; new price = %f)", self.type_name, self.price, self.new_price)
 		self.price = self.new_price
 		self.issued = int(time.time())
 		self.next_check = self.issued + (5*60)
@@ -120,6 +131,10 @@ class OrderManager(object):
 		
 		# Initialize order list
 		self._orders = []
+		
+		# Initialize logging
+		logging.basicConfig(filename='mtrader.log', filemode='w', level=logging.DEBUG, format='%(asctime)s %(levelname)-8s %(message)s', datefmt='%Y-%d-%m %H:%M:%S')
+		logging.info("Initializing OrderManager using '%s'", config_file)
 
 	def _parseQuantity(self, str):
 		q = {}
@@ -159,6 +174,7 @@ class OrderManager(object):
 		macro.clipboard_clr()
 		macro.kb_copy()
 		row = macro.clipboard_get()
+		logging.debug("Copied row: %s", row)
 		order = self._parseRow(row)
 		
 		# Add order to list of active orders
@@ -209,7 +225,7 @@ class OrderManager(object):
 	def timeIsOk(self):
 		utc_time = time.strftime("%H:%M", time.gmtime())
 		if utc_time >= '09:45' and utc_time <= '11:30':
-			print "Market trader is quitting: Time is between 09:45 and 11:30 UTC"
+			logging.info("Market trader is quitting: Time is between 09:45 and 11:30 UTC")
 			return False
 		else:
 			return True
@@ -220,7 +236,7 @@ class OrderManager(object):
 			order = self.getNextOrder()
 		
 			if not order:
-				print "Market trader is quitting: No active orders found"
+				logging.info("Market trader is quitting: No active orders found")
 				break
 			elif order.isPastLastOrder():
 				self.printOrders()
