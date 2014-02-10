@@ -1,4 +1,3 @@
-import os
 import time
 import ordermgr
 
@@ -11,12 +10,8 @@ def time_is_ok():
 	else:
 		return True
 
-# Main EVE directory
-EVE_ROOT = os.path.join('D:', os.sep, 'Games', 'EVE')
-EVE_ROOT = os.path.join('C:', os.sep, 'Peet', 'Games', 'EVE')
-
 # Initialize order manager
-ordermgr = ordermgr.OrderManager(EVE_ROOT)
+ordermgr = ordermgr.OrderManager()
 
 # Loop until all orders completed or time is near DT
 while time_is_ok():

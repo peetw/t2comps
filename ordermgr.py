@@ -8,7 +8,7 @@ import macro
 
 
 class Order(object):
-	def __init__(self, type_name, quantity, price, station, region, expiry, coords, configmgr, cachemgr):
+	def __init__(self, type_name, quantity, price, station, region, expiry, config, configmgr, cachemgr):
 		# Data obtained from the EVE client
 		self.type_name = type_name
 		self.quantity = quantity
@@ -18,7 +18,7 @@ class Order(object):
 		self.expiry = expiry
 		
 		# EVE UI coordinates
-		self._coords = coords
+		self._config = config
 
 		# Reverence cache managers
 		self._configmgr = configmgr
@@ -32,7 +32,7 @@ class Order(object):
 		self.next_check = self._getNextCheck()
 		self.past_last_order = False
 		self.new_price = price
-		self.x = 0 
+		self.x = 0
 		self.y = 0
 
 	def _getIssuedTime(self):
@@ -65,13 +65,13 @@ class Order(object):
 		# Check in-game market (9.75 sec)
  		macro.mouse_right_click(self.x, self.y)
  		macro.mouse_left_click(self.x + 20, self.y + 10)
- 		macro.mouse_left_click(self._coords.getint('view_market', 'x'), self._coords.getint('view_market', 'y'))
- 		time.sleep(5)
+ 		macro.mouse_left_click(self._config.getint('view_market', 'x'), self._config.getint('view_market', 'y'))
+ 		time.sleep(10)
 		
 		# Get typeIDs and create key for cache access
 		type_id = self._configmgr.invtypes.IndexedBy('typeName').Get(self.type_name).typeID
 		station_id = self._configmgr.stations.IndexedBy('stationName').Get(self.station).stationID
-		region_id = long(self._configmgr.regions.IndexedBy('regionName').Get(self.region).regionID)
+		region_id = self._configmgr.regions.IndexedBy('regionName').Get(self.region).regionID
 		key = ('marketProxy', 'GetOrders', region_id, type_id)
 		
 		# Parse cachefile and get min sell price in same station as order
@@ -90,8 +90,8 @@ class Order(object):
 
 	def update(self):
 		# Update price in-game (5.5 sec)
-		macro.mouse_left_click(self._coords.getint('eve', 'x'), self._coords.getint('eve', 'y'))
-		macro.mouse_left_click(self._coords.getint('price', 'x'), self._coords.getint('price', 'y'))
+		macro.mouse_left_click(self._config.getint('eve', 'x'), self._config.getint('eve', 'y'))
+		macro.mouse_left_click(self._config.getint('price', 'x'), self._config.getint('price', 'y'))
 		macro.kb_delete_all()
 		macro.clipboard_set(self.new_price)
 		macro.kb_paste()
@@ -105,14 +105,15 @@ class Order(object):
 
 
 class OrderManager(object):
-	def __init__(self, eve_root, config_file = 'config.ini'):
+	def __init__(self, config_file = 'config.ini'):
 		# Read in configuration file
-		self._coords = ConfigParser.RawConfigParser().read(config_file)
+		self._config = ConfigParser.ConfigParser()
+		self._config.readfp(open(config_file))
 		
 		# Initialize Reverence cache managers
-		self._eve = blue.EVE(eve_root)
-		self._configmgr = self._eve.getconfigmgr()
-		self._cachemgr = self._eve.getcachemgr()
+		eve = blue.EVE(self._config.get('eve', 'path'))
+		self._configmgr = eve.getconfigmgr()
+		self._cachemgr = eve.getcachemgr()
 		
 		# Initialize order list
 		self._orders = []
@@ -138,17 +139,17 @@ class OrderManager(object):
 				type_name = row_split[0]
 				quantity = self._parseQuantity(row_split[1])
 				price = float(row_split[2].split(' ')[0].replace(',', ''))
-				station = row_split[3]
-				region = row_split[4]
-				expiry = self._parseExpiry(row_split[5])
-				return Order(type_name, quantity, price, station, region, expiry, self._coords, self._configmgr, self._cachemgr)
+				expiry = self._parseExpiry(row_split[3])
+				station = row_split[4]
+				region = row_split[5]
+				return Order(type_name, quantity, price, station, region, expiry, self._config, self._configmgr, self._cachemgr)
 		return None
 
 	def getNextOrder(self):
 		# Copy order row to clipboard and parse (5.25 sec)
-		macro.mouse_left_click(self._coords.getint('eve', 'x'), self._coords.getint('eve', 'y'))
-		macro.mouse_left_click(self._coords.getint('my_orders', 'x'), self._coords.getint('my_orders', 'y'))
-		macro.mouse_left_click(self._coords.getint('my_orders', 'x'), self._coords.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*10)
+		macro.mouse_left_click(self._config.getint('eve', 'x'), self._config.getint('eve', 'y'))
+		macro.mouse_left_click(self._config.getint('my_orders', 'x'), self._config.getint('my_orders', 'y'))
+		macro.mouse_left_click(self._config.getint('my_orders', 'x'), self._config.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*10)
 		if self.numOrders():
 			macro.kb_up()
 			macro.kb_down()
@@ -159,8 +160,8 @@ class OrderManager(object):
 		
 		# Add order to list of active orders
 		if order:
-			order.x = self._coords.getint('my_orders', 'x')
-			order.y = self._coords.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*10
+			order.x = self._config.getint('my_orders', 'x')
+			order.y = self._config.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*10
 			self._orders.append(order)
 			# Check if same order as previous one (i.e. end of active orders)
 			if self.numOrders() > 1 and self._orders[self.numOrders()-2].hash == order.hash:
