@@ -52,17 +52,17 @@ if __name__ == '__main__':
 			break
 		elif selection == '2':
 			# Initialize price scraper and scrape cache for market data
-			scraper = PriceScraper()
+			scraper = pricescraper.PriceScraper()
 			scraper.run()
 			break
 		elif selection == '3':
 			# Create new manufacturing instance and install jobs
-			manufacturing = Manufacture()
+			manufacturing = manufacture.Manufacture()
 			manufacturing.run()
 			break
 		elif selection == '4':
 			# Initialize order manager and monitor orders
-			ordermgr = OrderManager()
+			ordermgr = mtrader.OrderManager()
 			ordermgr.run()
 			break
 		else:

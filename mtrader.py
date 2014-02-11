@@ -204,8 +204,8 @@ class OrderManager(object):
 				table.append([order.type_name, order.quantity['remaining'], order.price, order.station, time.ctime(order.issued)])
 		
 		# Output table data in pretty format
-		print "Active market orders (%s):\n" % time.ctime()
-		print tabulate.tabulate(table, headers=['Item', 'Quantity', 'Price', 'Station', 'Issued']), "\n\n"
+		print "\nActive market orders (%s):\n" % time.ctime()
+		print tabulate.tabulate(table, headers=['Item', 'Quantity', 'Price', 'Station', 'Issued']), "\n"
 
 	def sleepUntilNextCheck(self):
 		# Get list of next check times

@@ -124,6 +124,7 @@ class PriceScraper(object):
 		with open(out_file, 'w') as f:
 			f.write('<html>\n')
 			f.write('<body>\n')
+			print
 			self.getMinPrices(self.materials, f)
 			self.getMinPrices(self.amarr, f)
 			self.getMinPrices(self.caldari, f)
