@@ -98,7 +98,7 @@ class PriceScraper(object):
 		del items['name']
 		for typeID in sorted(items, key=items.get):
 			# Cache file key for pickling
-			key = ('marketProxy', 'GetOrders', 10000002, typeID)	# The Forge region ID
+			key = ('marketProxy', 'GetOrders', 10000002L, typeID)	# The Forge region ID
 			
 			# Scrape cache to get minimum sell price
 			price = []
