@@ -90,7 +90,7 @@ class Order(object):
 			if price:
 				min_price = min(price)
 				if min_price < self.price:
-					self.new_price = min_price - random.randrange(1,5)/100.0
+					self.new_price = min_price - random.randrange(1,3)/100.0
 					logging.debug("Order for %s needs to be updated", self.type_name)
 					return True
 				else:
@@ -112,7 +112,7 @@ class Order(object):
 		macro.kb_enter()
 		
 		# Update order info
-		logging.debug("Order for %s updated (old price = %f; new price = %f)", self.type_name, self.price, self.new_price)
+		logging.debug("Order for %s updated (old price = %.2f; new price = %.2f)", self.type_name, self.price, self.new_price)
 		self.price = self.new_price
 		self.issued = int(time.time())
 		self.next_check = self.issued + (5*60)
