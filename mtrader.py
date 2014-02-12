@@ -232,6 +232,7 @@ class OrderManager(object):
 
 	def run(self):
 		# Loop until all orders completed or time is near DT
+		print "\nRunning mtrader..."
 		while self.timeIsOk():
 			order = self.getNextOrder()
 		
