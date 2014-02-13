@@ -143,11 +143,19 @@ class OrderManager(object):
 		return q
 
 	def _parseExpiry(self, str):
-		t = {}
-		t['days'] = int(re.search(r"([0-9]+)d", str).group(1))
-		t['hours'] = int(re.search(r"([0-9]+)h", str).group(1))
-		t['mins'] = int(re.search(r"([0-9]+)m", str).group(1))
-		t['secs'] = int(re.search(r"([0-9]+)s", str).group(1))
+		t = {'days': 0, 'hours': 0, 'mins': 0, 'secs': 0}
+		search_found = re.search(r"([0-9]+)d", str)
+		if search_found:
+			t['days'] = int(search_found.group(1))
+		search_found = re.search(r"([0-9]+)h", str)
+		if search_found:
+			t['hours'] = int(search_found.group(1))
+		search_found = re.search(r"([0-9]+)m", str)
+		if search_found:
+			t['mins'] = int(search_found.group(1))
+		search_found = re.search(r"([0-9]+)s", str)
+		if search_found:
+			t['secs'] = int(search_found.group(1))
 		return t
 
 	def _parseRow(self, row = None):
