@@ -239,19 +239,23 @@ class OrderManager(object):
 			return True
 
 	def run(self):
-		# Loop until all orders completed or time is near DT
-		print "\nRunning mtrader..."
-		while self.timeIsOk():
-			order = self.getNextOrder()
-		
-			if not order:
-				logging.info("Market trader is quitting: No active orders found")
-				break
-			elif order.isPastLastOrder():
-				self.printOrders()
-				self.sleepUntilNextCheck()
-			elif order.isModifiable() and order.needsUpdating():
-				order.update()
+		try:
+			# Loop until all orders completed or time is near DT
+			print "\nRunning mtrader..."
+			while self.timeIsOk():
+				order = self.getNextOrder()
+			
+				if not order:
+					logging.info("Market trader is quitting: No active orders found")
+					break
+				elif order.isPastLastOrder():
+					self.printOrders()
+					self.sleepUntilNextCheck()
+				elif order.isModifiable() and order.needsUpdating():
+					order.update()
+		except Exception as e:
+			print "Error encountered: Check logs"
+			logging.exception(e)
 
 
 if __name__ == '__main__':
