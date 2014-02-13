@@ -72,7 +72,7 @@ class Order(object):
  		macro.mouse_right_click(self.x, self.y)
  		macro.mouse_left_click(self.x + 20, self.y + 10)
  		macro.mouse_left_click(self._config.getint('view_market', 'x'), self._config.getint('view_market', 'y'))
- 		time.sleep(10)
+ 		time.sleep(6+random.random()*4)
 		
 		# Get typeIDs and create key for cache access
 		type_id = self._configmgr.invtypes.IndexedBy('typeName').Get(self.type_name).typeID
