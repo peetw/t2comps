@@ -108,9 +108,12 @@ class Manufacture(object):
 
 
 if __name__ == '__main__':
-	# Create new manufacturing instance and install jobs
-	manufacturing = Manufacture()
-	manufacturing.run()
-	
-	# Wait for user before quitting	
-	raw_input("\nPress enter to quit ")
+	while True:
+		# Create new manufacturing instance and install jobs
+		manufacturing = Manufacture()
+		manufacturing.run()
+		
+		# Enable user to restart manufacturing process
+		opt = raw_input("\nEnter 'r' to restart or leave clear to quit ")
+		if opt != 'r' and opt != 'R':
+			break
