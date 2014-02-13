@@ -75,6 +75,7 @@ class Manufacture(object):
 				macro.mouse_left_click(self.config.getint('range', 'x'), self.config.getint('range', 'y'))
 				macro.mouse_left_click(self.config.getint('range', 'x'), self.config.getint('range', 'y') + 60)	# Solar system
 			macro.mouse_left_click(self.config.getint('range', 'x'), self.config.getint('range', 'y') + 40 + (self.array_num-1)*20)	# Array
+			time.sleep(0.5)
 			macro.mouse_left_click(self.config.getint('range', 'x'), self.config.getint('range', 'y') + 330)	# Slot
 			macro.kb_enter()
 			
