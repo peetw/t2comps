@@ -139,8 +139,8 @@ class OrderManager(object):
 
 	def _parseQuantity(self, str):
 		q = {}
-		q['entered'] = int(re.search(r"/([0-9]+,?[0-9]+)", str).group(1))
-		q['remaining'] = int(re.search(r"([0-9]+,?[0-9]+)/", str).group(1))
+		q['entered'] = int(re.search(r"/([0-9]+)", str).group(1))
+		q['remaining'] = int(re.search(r"([0-9]+)/", str).group(1))
 		return q
 
 	def _parseExpiry(self, str):
@@ -164,7 +164,7 @@ class OrderManager(object):
 			row_split = row.split('\t')
 			if len(row_split) == 6:
 				type_name = row_split[0]
-				quantity = self._parseQuantity(row_split[1])
+				quantity = self._parseQuantity(row_split[1].replace(',', ''))
 				price = float(row_split[2].split(' ')[0].replace(',', ''))
 				expiry = self._parseExpiry(row_split[3])
 				station = row_split[4]
