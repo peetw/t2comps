@@ -139,8 +139,8 @@ class OrderManager(object):
 
 	def _parseQuantity(self, str):
 		q = {}
-		q['entered'] = int(re.search(r"/([0-9]+)", str).group(1))
-		q['remaining'] = int(re.search(r"([0-9]+)/", str).group(1))
+		q['entered'] = int(re.search(r"/([0-9]+,?[0-9]+)", str).group(1))
+		q['remaining'] = int(re.search(r"([0-9]+,?[0-9]+)/", str).group(1))
 		return q
 
 	def _parseExpiry(self, str):
