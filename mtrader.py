@@ -71,6 +71,7 @@ class Order(object):
 		# Check in-game market
  		macro.mouse_right_click(self.x, self.y)
  		macro.mouse_left_click(self.x + 20, self.y + 10)
+ 		time.sleep(0.25+random.random())
  		macro.mouse_left_click(self._config.getint('view_market', 'x'), self._config.getint('view_market', 'y'))
  		time.sleep(6+random.random()*4)
 		
