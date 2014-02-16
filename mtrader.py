@@ -68,7 +68,7 @@ class Order(object):
 			return False
 
 	def needsUpdating(self):
-		# Check in-game market (9.75 sec)
+		# Check in-game market
  		macro.mouse_right_click(self.x, self.y)
  		macro.mouse_left_click(self.x + 20, self.y + 10)
  		macro.mouse_left_click(self._config.getint('view_market', 'x'), self._config.getint('view_market', 'y'))
@@ -102,7 +102,7 @@ class Order(object):
 		return False
 
 	def update(self):
-		# Update price in-game (5.5 sec)
+		# Update price in-game
 		macro.mouse_left_click(self._config.getint('eve', 'x'), self._config.getint('eve', 'y'))
 		macro.mouse_left_click(self._config.getint('price', 'x'), self._config.getint('price', 'y'))
 		macro.kb_delete_all()
@@ -172,7 +172,7 @@ class OrderManager(object):
 		return None
 
 	def getNextOrder(self):
-		# Copy order row to clipboard and parse (5.25 sec)
+		# Copy order row to clipboard and parse
 		macro.mouse_left_click(self._config.getint('eve', 'x'), self._config.getint('eve', 'y'))
 		macro.mouse_left_click(self._config.getint('my_orders', 'x'), self._config.getint('my_orders', 'y'))
 		macro.mouse_left_click(self._config.getint('my_orders', 'x'), self._config.getint('my_orders', 'y') + (self.numOrders()*2 + 4)*10)

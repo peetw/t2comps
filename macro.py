@@ -75,7 +75,7 @@ def kb_copy():
 	time.sleep(0.25)
 	win32api.keybd_event(win32api.VkKeyScanEx('c', 0), 0, win32con.KEYEVENTF_KEYUP, 0)
 	win32api.keybd_event(win32con.VK_CONTROL, 0, win32con.KEYEVENTF_KEYUP, 0)
-	time.sleep(0.25)
+	time.sleep(0.5)
 	ctypes.windll.user32.BlockInput(False)
 	
 def kb_paste():
@@ -123,6 +123,7 @@ def clipboard_set(text):
 	win32clipboard.EmptyClipboard()
 	win32clipboard.SetClipboardText(str(text))
 	win32clipboard.CloseClipboard()
+	time.sleep(0.25)
 
 def clipboard_get():
 	win32clipboard.OpenClipboard()
@@ -136,3 +137,4 @@ def clipboard_clr():
 	win32clipboard.OpenClipboard()
 	win32clipboard.EmptyClipboard()
 	win32clipboard.CloseClipboard()
+	time.sleep(0.25)
