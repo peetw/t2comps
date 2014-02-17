@@ -129,7 +129,11 @@ def clipboard_get():
 	win32clipboard.OpenClipboard()
 	data = None
 	if win32clipboard.IsClipboardFormatAvailable(win32clipboard.CF_UNICODETEXT):
-		data = win32clipboard.GetClipboardData()
+		data = win32clipboard.GetClipboardData(win32clipboard.CF_UNICODETEXT)
+	elif win32clipboard.IsClipboardFormatAvailable(win32clipboard.CF_TEXT):
+		data = win32clipboard.GetClipboardData(win32clipboard.CF_TEXT)
+	elif win32clipboard.IsClipboardFormatAvailable(win32clipboard.CF_OEMTEXT):
+		data = win32clipboard.GetClipboardData(win32clipboard.CF_OEMTEXT)
 	win32clipboard.CloseClipboard()
 	return data
 
