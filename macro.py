@@ -13,7 +13,7 @@ def mouse_mv(x, y):
 	win32api.SetCursorPos((x-2, y-2))
 	time.sleep(1)
 	win32api.SetCursorPos((x, y))
-	time.sleep(0.25)
+	time.sleep(0.5)
 	ctypes.windll.user32.BlockInput(False)
 
 def mouse_left_click(x = None, y = None):
