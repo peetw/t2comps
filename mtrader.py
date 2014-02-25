@@ -78,7 +78,7 @@ class Order(object):
 		# Get typeIDs and create key for cache access
 		type_id = self._configmgr.invtypes.IndexedBy('typeName').Get(self.type_name).typeID
 		station_id = self._configmgr.stations.IndexedBy('stationName').Get(self.station).stationID
-		region_id = long(self._configmgr.regions.IndexedBy('regionName').Get(self.region).regionID)
+		region_id = long(self._configmgr.evelocations.IndexedBy('locationName').Get(self.region).locationID)
 		key = ('marketProxy', 'GetOrders', region_id, type_id)
 		
 		# Parse cachefile and get min sell price in same station as order
