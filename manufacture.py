@@ -109,6 +109,8 @@ class Manufacture(object):
 
 
 if __name__ == '__main__':
+	# Check that the right components are being built
+	raw_input("Press enter to continue (make sure components.dat is up-to-date) ")
 	while True:
 		# Create new manufacturing instance and install jobs
 		manufacturing = Manufacture()
